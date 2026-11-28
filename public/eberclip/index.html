@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EberClip: a free video editor for OBS recordings</title>
+  <meta name="description" content="EberClip is a free Windows video editor for gaming videos: automatic captions, cutting by transcript, Shorts and thumbnails, all on your own PC.">
+  <meta property="og:title" content="EberClip: a free video editor for OBS recordings">
+  <meta property="og:description" content="Captions, smart cuts and Shorts for your gaming sessions. Free for Windows, and everything stays on your PC.">
+  <meta property="og:image" content="https://eberhex.com/eberclip/img/editor.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="eberclip.css">
+  <script src="eberclip.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the download</a>
+
+  <header class="nav container">
+    <a class="wordmark" href="/eberclip/"><img src="img/icon.png" alt="" width="32" height="32">EberClip</a>
+    <nav aria-label="EberClip">
+      <a href="#windows-warning">Installing</a>
+      <a href="#whats-new">What’s new</a>
+      <a class="nav__download" href="/eberclip/download">Download</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <h1 id="hero-title">The video editor built for OBS recordings</h1>
+        <p class="lead">Free for Windows. Captions, smart cuts and Shorts, all on your PC.</p>
+        <div class="hero__actions" data-download>
+          <a class="btn" href="/eberclip/download" data-download-installer>Download for Windows</a>
+          <a class="quiet" href="/eberclip/download/zip">or the portable zip</a>
+        </div>
+        <p class="meta" data-download-meta>Windows 10 or 11, 64-bit.</p>
+        <p class="meta" data-soon hidden>The first version is almost ready. <a href="https://github.com/GregoryGebers/eberclip-releases/releases">Watch for it on GitHub</a>.</p>
+      </div>
+      <figure class="shot shot--hero" data-slot="editor" data-kind="product" data-alt="EberClip’s editor with captions on a recording, and the Discord, Game and Mic tracks on the timeline">
+        <img src="img/editor.png" alt="EberClip’s editor with captions on a recording, and the Discord, Game and Mic tracks on the timeline" width="1600" height="1000">
+      </figure>
+      <p id="not-yet" class="notice" role="status">There’s no version to download just yet. It’s coming soon.</p>
+    </section>
+
+    <section class="feature container" aria-labelledby="captions-title">
+      <div class="feature__text">
+        <h2 id="captions-title">Captions from your own voice, word by word</h2>
+        <p>EberClip listens to your Mic track and writes captions that pop as you say them. Words it isn’t sure about get an amber line, and <kbd>U</kbd> jumps to the next one.</p>
+        <p class="fact"><span class="fact__figure">1.9 min</span> to transcribe an 88-minute session on an RTX 2060.</p>
+      </div>
+      <figure class="shot" data-slot="captions" data-kind="product" data-alt="The Captions panel next to the preview, with a caption on the picture">
+        <img src="img/captions.png" alt="The Captions panel next to the preview, with a caption on the picture" width="1280" height="512" loading="lazy">
+      </figure>
+    </section>
+
+    <section class="feature feature--wide container" aria-labelledby="transcript-title">
+      <div class="feature__text">
+        <h2 id="transcript-title">Cut the video by deleting words</h2>
+        <p>The Transcript shows what you and your Discord said. Select an “um” or a whole tangent, press <kbd>Delete</kbd>, and it’s gone from every track at once.</p>
+      </div>
+      <figure class="shot shot--strip" data-slot="transcript" data-kind="product" data-alt="The Transcript, with the Mic and Discord lines">
+        <img src="img/transcript.png" alt="The Transcript, with the Mic and Discord lines" width="1600" height="116" loading="lazy">
+      </figure>
+      <figure class="shot shot--strip" data-slot="timeline" data-kind="product" data-alt="The timeline with a captions track over the recording and its three sound tracks">
+        <img src="img/timeline.png" alt="The timeline with a captions track over the recording and its three sound tracks" width="1600" height="291" loading="lazy">
+      </figure>
+    </section>
+
+    <section class="rest container" aria-labelledby="rest-title">
+      <h2 id="rest-title">And the rest of the job</h2>
+      <ul class="rest__list">
+        <li><strong>Tighten up</strong> <kbd>Ctrl+Shift+X</kbd> cuts the silences and the ums, after showing you what goes.</li>
+        <li><strong>Highlights</strong> <kbd>Ctrl+Shift+H</kbd> finds the laughing, the shouting and your own catchphrases.</li>
+        <li><strong>Rough cut</strong> <kbd>Ctrl+Shift+U</kbd> makes a first edit of the whole session.</li>
+        <li><strong>Shorts</strong> linked to the long video, with the crop following the action.</li>
+        <li><strong>Tracking</strong> keeps a blur on a username or chat window that moves.</li>
+        <li><strong>Thumbnails</strong>, titles and end screens, made in the same project.</li>
+        <li><strong>Sound</strong>: a mixer, noise reduction and ducking under voices.</li>
+        <li><strong>Export</strong> for YouTube with chapters, while you keep editing.</li>
+      </ul>
+    </section>
+
+    <section class="local container" aria-labelledby="local-title">
+      <h2 id="local-title">Everything stays on your PC</h2>
+      <div class="local__cols">
+        <p>No account and no uploads. The AI parts download once, say their size first, and run on your graphics card. Checking for updates asks GitHub whether a new version exists and sends nothing about you or your projects.</p>
+        <p>You need Windows 10 or 11, 64-bit. An NVIDIA graphics card makes captions and exports much faster; AMD and Intel work too, just slower.</p>
+      </div>
+    </section>
+
+    <section class="install container" id="windows-warning" aria-labelledby="install-title">
+      <h2 id="install-title">If Windows says it protected your PC</h2>
+      <p>EberClip isn’t signed by a big company, so Windows asks once, on the first install.</p>
+      <ol class="install__steps">
+        <li>Click <strong>More info</strong>.</li>
+        <li>Click <strong>Run anyway</strong>.</li>
+        <li>EberClip installs in a few seconds and opens. From then on it updates itself.</li>
+      </ol>
+    </section>
+
+    <section class="news container" id="whats-new" aria-labelledby="news-title">
+      <h2 id="news-title">What’s new</h2>
+      <div class="news__body" data-news>
+        <p>Every version’s notes are on <a href="https://github.com/GregoryGebers/eberclip-releases/releases">GitHub</a>.</p>
+      </div>
+    </section>
+
+    <section class="close container" aria-labelledby="close-title">
+      <h2 id="close-title">Get EberClip for Windows</h2>
+      <div class="hero__actions" data-download>
+        <a class="btn" href="/eberclip/download" data-download-installer>Download for Windows</a>
+        <a class="quiet" href="/eberclip/download/zip">or the portable zip</a>
+      </div>
+      <p class="meta" data-download-meta>Free to use and share.</p>
+      <p class="meta" data-soon hidden>The first version is almost ready. <a href="https://github.com/GregoryGebers/eberclip-releases/releases">Watch for it on GitHub</a>.</p>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p><a href="/">eberhex</a> made EberClip. It’s free to use and share, as is, with no warranty.</p>
+    <p>Downloads come from <a href="https://github.com/GregoryGebers/eberclip-releases/releases">GitHub</a>. EberClip includes FFmpeg under the GPL v3: the <a href="https://github.com/BtbN/FFmpeg-Builds/releases/tag/autobuild-2026-09-30-13-08">build</a> and its <a href="https://github.com/FFmpeg/FFmpeg/tree/2a571b6068">source code</a>. Every other licence ships with the app.</p>
+  </footer>
+</body>
+</html>

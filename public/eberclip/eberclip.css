@@ -1,0 +1,355 @@
+/* Hallmark · shape: download page (try), the real editor as the hero picture · genre: atmospheric · theme: brand (EberClip's Figma tokens)
+ * paper: oklch(15.6% 0.009 286) · accent: oklch(54.5% 0.235 289) · display: Inter 700 · body: Inter · hero: stacked, head and action over the full-width editor · nav: edge-aligned wordmark and one action · footer: two plain lines · signature: the real editor, full width, under the download button
+ * axes: dark/grotesk-heavy/chromatic-violet · posture: dark brand · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P2 H2 E2 S1 R2 V2 · weakest: S, the screenshots show a test pattern instead of a game; slots ready for Greg's footage via e2e/site-capture.spec.ts */
+/* imagery: screenshots 4 (site-capture.spec.ts, Playwright) · words: under 450 · no invented figures: 1.9 min / 88 min measured on Greg's PC (2026-11-07) */
+/* waive 1: Inter is EberClip's own brand face (its Figma tokens and the app), inherited for a page about that app, not picked */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  --container: 1240px;
+  --shot-radius: var(--radius-card);
+}
+
+body {
+  font-size: 1.0625rem;
+}
+
+a {
+  color: var(--color-link);
+}
+
+kbd {
+  display: inline-block;
+  padding: 0 var(--space-2xs);
+  border: 1px solid var(--color-rule);
+  border-radius: 4px;
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.85em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: var(--space-md);
+  top: var(--space-md);
+  z-index: var(--z-tooltip);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+  transform: translateY(-200%);
+}
+.skip:focus-visible {
+  transform: none;
+}
+
+/* ---- Nav ---------------------------------------------------------------- */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-block: var(--space-lg);
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-ink);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  text-decoration: none;
+}
+.wordmark img {
+  width: 32px;
+  height: 32px;
+}
+.nav nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+.nav nav a {
+  color: var(--color-ink-2);
+  text-decoration: none;
+  font-size: var(--text-sm);
+}
+.nav nav a:hover {
+  color: var(--color-ink);
+}
+.nav nav .nav__download {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+@media (max-width: 40rem) {
+  .nav nav a:not(.nav__download) {
+    display: none;
+  }
+}
+
+/* ---- Buttons ------------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 var(--space-lg);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 600;
+  font-size: var(--text-md);
+  text-decoration: none;
+}
+.btn:hover {
+  background: var(--color-accent-hover);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.btn[aria-disabled="true"] {
+  background: var(--color-paper-3);
+  color: var(--color-ink-2);
+  pointer-events: none;
+}
+.quiet {
+  color: var(--color-ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule);
+}
+.quiet:hover {
+  color: var(--color-ink);
+  text-decoration-color: currentColor;
+}
+
+/* ---- Hero --------------------------------------------------------------- */
+.hero {
+  display: grid;
+  gap: var(--space-xl);
+  padding-top: var(--space-2xl);
+}
+.hero__text {
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+}
+.hero h1 {
+  max-width: 16ch;
+}
+.lead {
+  color: var(--color-ink-2);
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md) var(--space-lg);
+}
+.meta {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+.notice {
+  display: none;
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+}
+.notice:target {
+  display: block;
+  order: -1;
+}
+
+/* ---- Screenshots -------------------------------------------------------- */
+.shot {
+  margin: 0;
+  border-radius: var(--shot-radius);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+}
+.shot > img {
+  position: static;
+  width: 100%;
+  height: auto;
+  border-radius: var(--shot-radius);
+  outline: 1px solid var(--color-rule);
+  outline-offset: -1px;
+}
+.shot--hero {
+  aspect-ratio: 16 / 10;
+}
+.shot--hero > img {
+  position: absolute;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+/* ---- Feature sections --------------------------------------------------- */
+.feature,
+.rest,
+.local,
+.install,
+.news,
+.close {
+  margin-top: var(--section-gap-s);
+}
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-xl) var(--gap-columns);
+  align-items: center;
+}
+.feature__text {
+  display: grid;
+  gap: var(--space-md);
+}
+.feature__text p {
+  color: var(--color-ink-2);
+}
+.feature--wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+.feature--wide .feature__text {
+  max-width: 60ch;
+}
+.shot--strip + .shot--strip {
+  margin-top: calc(var(--space-md) - var(--space-xl));
+}
+.fact {
+  display: grid;
+  gap: var(--space-2xs);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-rule);
+}
+.fact__figure {
+  color: var(--color-ink);
+  font-weight: 700;
+  font-size: var(--text-section);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 60rem) {
+  .feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- The rest ----------------------------------------------------------- */
+.rest__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg) var(--gap-columns);
+  margin: var(--space-xl) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.rest__list li {
+  color: var(--color-ink-2);
+  max-width: 48ch;
+}
+.rest__list strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+@media (max-width: 40rem) {
+  .rest__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- On your PC, installing, news --------------------------------------- */
+.local__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-columns);
+  margin-top: var(--space-xl);
+  color: var(--color-ink-2);
+}
+@media (max-width: 40rem) {
+  .local__cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.install > p {
+  margin-top: var(--space-md);
+  color: var(--color-ink-2);
+}
+.install__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-columns);
+  margin: var(--space-xl) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.install__steps li {
+  counter-increment: step;
+  padding-top: var(--space-md);
+  border-top: 2px solid var(--color-accent);
+  color: var(--color-ink-2);
+}
+.install__steps li::before {
+  content: counter(step);
+  display: block;
+  margin-bottom: var(--space-xs);
+  color: var(--color-ink);
+  font-weight: 700;
+  font-size: var(--text-xl);
+}
+.install__steps strong {
+  color: var(--color-ink);
+}
+@media (max-width: 40rem) {
+  .install__steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.news__body {
+  display: grid;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+  max-width: 70ch;
+  color: var(--color-ink-2);
+}
+.news__body h3 {
+  margin-top: var(--space-md);
+  color: var(--color-ink);
+  font-size: var(--text-lg);
+}
+.news__body ul {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+  padding-left: 1.2em;
+}
+.news__body strong {
+  color: var(--color-ink);
+}
+
+/* ---- Close and footer --------------------------------------------------- */
+.close {
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+  padding: var(--space-2xl) 0;
+  border-top: 1px solid var(--color-rule);
+}
+.footer {
+  display: grid;
+  gap: var(--space-xs);
+  padding-block: var(--space-xl) var(--space-2xl);
+  border-top: 1px solid var(--color-rule);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}

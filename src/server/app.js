@@ -128,11 +128,20 @@ function createApp() {
   // clients fetch them with `cache: 'no-store'` and the server hot-reloads them,
   // so they must never be cached.
   const LIVE_CONFIG_FILES = new Set(['scene.json', 'shop.json']);
+  // Pages, and the EberClip page's own CSS/JS, change without a new filename:
+  // the browser must check back (a cheap 304 via ETag) instead of keeping a
+  // month-old copy.
+  const EBERCLIP_DIR = path.join(PUBLIC_DIR, 'eberclip') + path.sep;
+  const revalidate = (filePath) =>
+    path.extname(filePath) === '.html' ||
+    (filePath.startsWith(EBERCLIP_DIR) && ['.css', '.js'].includes(path.extname(filePath)));
   const staticOptions = {
     maxAge: '30d',
     setHeaders(res, filePath) {
       if (LIVE_CONFIG_FILES.has(path.basename(filePath))) {
         res.setHeader('Cache-Control', 'no-store');
+      } else if (revalidate(filePath)) {
+        res.setHeader('Cache-Control', 'no-cache');
       } else {
         res.setHeader('Cache-Control', 'public, max-age=2592000, immutable');
       }
