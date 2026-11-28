@@ -1,6 +1,6 @@
 'use strict';
 
-const { createEberclipReleases } = require('../services/eberclipReleases.service');
+const { createEberclipReleases, RELEASES_PAGE } = require('../services/eberclipReleases.service');
 
 // ---- eberhex.com/eberclip ----------------------------------------------------
 // The page itself is static (public/eberclip/). These routes tell it which
@@ -32,11 +32,13 @@ function registerEberclipRoutes(app, releases = createEberclipReleases()) {
   function download(kind) {
     return async (req, res) => {
       res.setHeader('Cache-Control', 'no-store');
-      let release = null;
+      let release;
       try {
         release = await releases.latest();
       } catch {
-        // GitHub unreachable and nothing cached: the page explains and links to GitHub.
+        // GitHub didn't answer and nothing is cached: GitHub's own page for the
+        // newest release still gets people their download.
+        return res.redirect(302, `${RELEASES_PAGE}/latest`);
       }
       const asset = release && release[kind];
       if (!asset) return res.redirect(302, '/eberclip/#not-yet');
